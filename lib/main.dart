@@ -1,37 +1,28 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
-import 'providers/movie_provider.dart';
-import 'screens/splash_screen.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'providers/app_provider.dart';
+import 'config/theme.dart';
+import 'screens/home_screen.dart';
 
 void main() {
-  runApp(const RealReviewApp());
+  runApp(const ReelTopApp());
 }
 
-class RealReviewApp extends StatelessWidget {
-  const RealReviewApp({super.key});
+class ReelTopApp extends StatelessWidget {
+  const ReelTopApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (_) => MovieProvider()),
+        ChangeNotifierProvider(create: (_) => AppProvider()),
       ],
       child: MaterialApp(
-        title: 'Real Review',
+        title: 'ReelTop-10',
         debugShowCheckedModeBanner: false,
-        theme: ThemeData(
-          brightness: Brightness.dark,
-          scaffoldBackgroundColor: const Color(0xFF141414), // Netflix Dark
-          primaryColor: Colors.red,
-          colorScheme: const ColorScheme.dark(
-            primary: Colors.red,
-            secondary: Colors.white,
-          ),
-          textTheme: GoogleFonts.outfitTextTheme(ThemeData.dark().textTheme),
-          useMaterial3: true,
-        ),
-        home: const SplashScreen(),
+        theme: AppTheme.navyGoldTheme,
+        home: const HomeScreen(),
       ),
     );
   }
