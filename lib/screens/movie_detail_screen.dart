@@ -5,7 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:google_fonts/google_fonts.dart'; // Added Import
 import '../providers/movie_provider.dart';
 import 'player_screen.dart';
-import 'internal_browser_screen.dart';
+
 
 class MovieDetailScreen extends StatefulWidget {
   final Movie movie;
@@ -113,14 +113,11 @@ class _MovieDetailScreenState extends State<MovieDetailScreen> {
                 movieTitle: widget.movie.title
              )));
           } else {
-             // 3. FALLBACK: Nothing found natively -> Internal Browser
-             // This covers 1% edge cases.
-             ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Opening Internal Player..."), duration: Duration(milliseconds: 800)));
-       
-             final query = Uri.encodeComponent("${widget.movie.title} full movie");
-             final url = "https://www.youtube.com/results?search_query=$query";
-             
-             Navigator.push(context, MaterialPageRoute(builder: (_) => InternalBrowserScreen(url: url)));
+             // 3. FALLBACK: Nothing found -> Show Error (No Browser)
+             ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+               content: Text("No playable video found."),
+               duration: Duration(seconds: 2)
+             ));
           }
        });
      }
@@ -145,14 +142,8 @@ class _MovieDetailScreenState extends State<MovieDetailScreen> {
                movieTitle: "${widget.movie.title} (Promo)"
              )));
           } else {
-             // 2. FINAL FALLBACK: Internal Web Browser
-             // User requested "Netflix style" - NEVER leave the app.
-             ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Opening Internal Player..."), duration: Duration(milliseconds: 500)));
-             
-             final query = Uri.encodeComponent("${widget.movie.title} trailer");
-             final url = "https://www.youtube.com/results?search_query=$query";
-             
-             Navigator.push(context, MaterialPageRoute(builder: (_) => InternalBrowserScreen(url: url)));
+             // 2. FINAL FALLBACK: No Video Found
+             ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("No trailer available.")));
           }
        }
   }

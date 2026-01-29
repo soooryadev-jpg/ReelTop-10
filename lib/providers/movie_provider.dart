@@ -384,9 +384,9 @@ class MovieProvider with ChangeNotifier {
         String? id = await _api.getYouTubeFullMovieId(title);
         if (id != null) return id;
         
-        // 2. SEARCH MODE: If no full movie, return null.
-        // We REMOVED the "findAnyLongVideo" fallback to prevent playing random clips/reviews.
-        return null;
+        // 2. FALLBACK: Return Best Available Trailer/Clip
+        // This ensures "Watch Now" always opens the player, never a browser.
+        return await _api.getYouTubeTrailerId("$title trailer");
       } catch (e) {
         return null;
       }
